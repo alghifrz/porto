@@ -27,9 +27,9 @@ export function ContactSection() {
         <h2 className="mt-4 text-4xl font-bold tracking-tight text-neutral-950 md:text-5xl">
           {c.title}
         </h2>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)] md:text-base">
+        {/* <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--muted)] md:text-base">
           {c.intro}
-        </p>
+        </p> */}
       </section>
 
       <section className="grid gap-10 pb-16 lg:grid-cols-[minmax(0,1fr)_380px]">

@@ -188,6 +188,56 @@ export const experiences = [
   },
 ] as const;
 
+export type Project = {
+  title: string;
+  slug: string;
+  description: string;
+  detail?: string;
+  period: string;
+  stack?: string[];
+  links?: {
+    demo?: string;
+    repo?: string;
+  };
+  photos?: string[];
+};
+
+export const projects: Project[] = [
+  {
+    title: "Tes Project",
+    slug: "tesProject",
+    description: "Contoh project dummy untuk menunjukkan card dan modal project.",
+    detail:
+      "Project ini digunakan sebagai contoh untuk menampilkan gambar, deskripsi, tool stack, dan tautan di modal detail.",
+    period: "Apr 2026",
+    stack: ["React", "TypeScript", "Tailwind CSS"],
+    links: {
+      demo: "https://example.com",
+      repo: "https://github.com/example/tesProject",
+    },
+    photos: [
+      "/project/tesProject/1.png",
+      "/project/tesProject/2.png",
+      "/project/tesProject/3.png",
+    ],
+  },
+  {
+    title: "Tes Project2",
+    slug: "tesProject",
+    description: "Contoh project dummy untuk menunjukkan card dan modal project.",
+    detail:
+      "Project ini digunakan sebagai contoh untuk menampilkan gambar, deskripsi, tool stack, dan tautan di modal detail.",
+    period: "Apr 2026",
+    stack: ["React", "TypeScript", "Tailwind CSS"],
+    links: {},
+    photos: [
+      "/project/tesProject/1.png",
+      "/project/tesProject/2.png",
+      "/project/tesProject/3.png",
+    ],
+  },
+];
+
 export const activities = [
   {
     title: "Rumah Amal Salman",
@@ -219,11 +269,13 @@ export const certifications = [
     title: "Certificate of Completion — Bangkit Academy (Google, GoTo, Traveloka)",
     detail: "Cloud Computing",
     period: "Jul 2022",
+    icon: "/certification/bangkit.png",
   },
   {
     title: "Architecting with Google Compute Engine",
     detail: "Google Cloud · Coursera",
     period: "Apr 2022",
+    icon: "/certification/coursera.png",
   },
 ] as const;
 
@@ -232,6 +284,7 @@ export const honors = [
     title: "Otsuka Group AI Award 2025 — Special Award",
     subtitle: "大塚グループ AIアワード 2025 特別賞",
     period: "Nov 2025",
+    icon: "/certification/otsuka.png",
   },
   {
     title:
@@ -239,6 +292,7 @@ export const honors = [
     subtitle:
       "ITS · Pusat Prestasi Nasional, Kemendikbudristek Republik Indonesia",
     period: "Jul 2022",
+    icon: "/certification/kri.png",
   },
   {
     title:
@@ -246,6 +300,7 @@ export const honors = [
     subtitle:
       "Universitas Gadjah Mada · Pusat Prestasi Nasional, Kemendikbudristek Republik Indonesia",
     period: "Oct 2021",
+    icon: "/certification/kri.png",
   },
 ] as const;
 
@@ -267,7 +322,7 @@ export const techStack = [
 
 export const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/febyrasyadazola" },
-  { label: "Portfolio (Bit.ly)", href: "https://bit.ly/Portfolio_Febyrz" },
+  // { label: "Portfolio (Bit.ly)", href: "https://bit.ly/Portfolio_Febyrz" },
 ] as const;
 
 export const seoCopy = {
@@ -286,13 +341,15 @@ export const uiCopy = {
       home: "Home",
       about: "About",
       experience: "Experience",
-      activities: "Activities",
+      educationOrg: "Education",
+      certifications: "Certifications",
+      projects: "Projects",
       contact: "Contact",
     },
   },
   footer: {
     tagline:
-      "System analysis, documentation, and delivery — dari blueprint hingga GO Live.",
+      "Feby Rasyada Zola",
     headings: {
       menu: "Menu",
       connect: "Connect",
@@ -303,7 +360,6 @@ export const uiCopy = {
       whatsapp: "WhatsApp",
     },
     copyrightTemplate: "© {year} {name}. All rights reserved.",
-    techNote: "Built with Next.js · Pages Router",
   },
   home: {
     intro: {
@@ -356,6 +412,18 @@ export const uiCopy = {
     highlightsHeading: "Highlight initiatives",
     orgLocationSep: " · ",
   },
+  projects: {
+    eyebrow: "Selected work",
+    title: "Projects",
+    intro:
+      "Koleksi project yang pernah saya kerjakan — fokus pada problem, solusi, dan impact. (Bisa ditambah/diupdate kapan saja.)",
+    ctaDemo: "Live demo",
+    ctaRepo: "Source code",
+    emptyKicker: "Coming soon",
+    emptyTitle: "Project akan ditampilkan di sini",
+    emptyBody:
+      "Tambah daftar project di `lib/site.ts` (export `projects`)—nanti section ini otomatis berubah jadi kartu-kartu project lengkap dengan stack dan link demo/repo.",
+  },
   activities: {
     eyebrow: "Beyond work",
     title: "Aktivitas, pendidikan & prestasi",
@@ -368,6 +436,27 @@ export const uiCopy = {
       honors: "Honors & awards",
       toolsetChips: "Toolset (skills chips)",
     },
+  },
+  educationOrg: {
+    eyebrow: "Beyond work",
+    title: "Edukasi & organisasi",
+    intro:
+      "Ringkasan latar akademik dan pengalaman organisasi — melengkapi bagian Experience.",
+    headings: {
+      educationKicker: "Education",
+      education: "Pendidikan",
+      organizationsKicker: "Organizations",
+      organizations: "Pengalaman organisasi",
+    },
+  },
+  certificationsSection: {
+    eyebrow: "Credentials",
+    title: "Lisensi & sertifikat",
+    intro:
+      "Sertifikasi dan program pembelajaran intensif yang relevan dengan cloud, delivery, dan fondasi engineering.",
+    awardsKicker: "Awards",
+    awardsTitle: "Prestasi & penghargaan",
+    cardNote: "Detailed on CV",
   },
   contact: {
     eyebrow: "Let's connect",
@@ -403,6 +492,8 @@ export const navItems = [
   { id: "home", label: uiCopy.nav.sections.home },
   { id: "about", label: uiCopy.nav.sections.about },
   { id: "experience", label: uiCopy.nav.sections.experience },
-  { id: "activities", label: uiCopy.nav.sections.activities },
+  { id: "education-org", label: uiCopy.nav.sections.educationOrg },
+  { id: "certifications", label: uiCopy.nav.sections.certifications },
+  { id: "projects", label: uiCopy.nav.sections.projects },
   { id: "contact", label: uiCopy.nav.sections.contact },
 ] as const;

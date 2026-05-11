@@ -9,7 +9,7 @@ export function HomeSection() {
   return (
     <section
       id="home"
-      className="relative left-1/2 flex min-h-screen w-screen max-w-[100vw] -translate-x-1/2 scroll-mt-28 flex-col bg-white md:scroll-mt-32"
+      className="relative flex min-h-screen w-full max-w-full scroll-mt-28 flex-col bg-white md:scroll-mt-32 overflow-hidden"
       aria-label={uiCopy.nav.sections.home}
     >
       <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 pt-6 pb-10 sm:px-6 md:pb-12 md:pt-10">
@@ -19,13 +19,11 @@ export function HomeSection() {
               {site.heroLead}
             </p>
             <div className="space-y-2 md:space-y-4">
-                <h1
-                  className="text-5xl font-bold tracking-tighter text-foreground"
-                >
+                <h1 className="text-4xl font-bold tracking-tighter text-foreground sm:text-5xl">
                   {site.name}
                 </h1>
             </div>
-            <p className="mt-10 max-w-lg text-sm text-[var(--muted)] md:text-base">
+            <p className="mt-10 max-w-xl text-sm text-[var(--muted)] md:text-base">
               {h.intro.nobold} <span className="font-bold">{h.intro.bold}</span>
             </p>
             <div className="mt-4 flex flex-col gap-4">
@@ -75,7 +73,12 @@ export function HomeSection() {
             </div>
           </div>
           <div className="flex shrink-0 justify-center lg:justify-end lg:pt-4">
-            <ProfilePhoto priority wClass="w-100" hClass="h-120" />
+            <ProfilePhoto
+              priority
+              className="mx-auto"
+              wClass="w-full max-w-[320px]"
+              hClass="h-[320px] md:h-[420px]"
+            />
           </div>
         </div>
       </div>

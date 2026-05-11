@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { HiOutlineMenu, HiOutlineX } from "react-icons/hi";
 import { navItems, site, uiCopy } from "@/lib/site";
 
 type SectionId = (typeof navItems)[number]["id"];
@@ -32,6 +33,15 @@ export function Nav() {
 
     setActiveId(current);
   }, []);
+
+  const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     const fromHash = () => {
@@ -104,39 +114,84 @@ export function Nav() {
             );
           })}
         </nav>
-        <a
-          href="#contact"
-          onClick={() => {
-            ignoreScrollUntilRef.current = Date.now() + 700;
-            setActiveId("contact");
-          }}
-          className="rounded-full bg-neutral-950 px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:text-sm sm:px-5 sm:py-2.5"
-        >
-          {uiCopy.nav.letsTalk}
-        </a>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] text-[var(--foreground)] transition hover:bg-[var(--surface)] md:hidden"
+            aria-label="Open navigation menu"
+          >
+            <HiOutlineMenu className="h-5 w-5" />
+          </button>
+
+          <a
+            href="#contact"
+            onClick={() => {
+              ignoreScrollUntilRef.current = Date.now() + 700;
+              setActiveId("contact");
+            }}
+            className="hidden rounded-full bg-neutral-950 px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:text-sm sm:px-5 sm:py-2.5 md:inline-flex"
+          >
+            {uiCopy.nav.letsTalk}
+          </a>
+        </div>
       </div>
-      <nav className="flex gap-6 overflow-x-auto border-t border-[var(--border)] px-5 py-3 md:hidden">
-        {navItems.map((item) => {
-          const active = activeId === item.id;
-          return (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={() => {
-                ignoreScrollUntilRef.current = Date.now() + 700;
-                setActiveId(item.id);
-              }}
-              className={`shrink-0 border-b-2 pb-1 text-xs font-medium whitespace-nowrap transition-colors ${
-                active
-                  ? "border-neutral-950 text-neutral-950"
-                  : "border-transparent text-[var(--muted)]"
-              }`}
-            >
-              {item.label}
-            </a>
-          );
-        })}
-      </nav>
+
+      {isMobileMenuOpen ? (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm md:hidden">
+          <div
+            className="absolute inset-0"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <div className="relative mx-auto mt-20 w-[calc(100%-2rem)] max-w-sm rounded-3xl bg-white p-6 shadow-2xl">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-semibold text-neutral-950">Menu</p>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--foreground)] transition hover:bg-[var(--surface)]"
+                aria-label="Close navigation menu"
+              >
+                <HiOutlineX className="h-5 w-5" />
+              </button>
+            </div>
+            <nav className="mt-6 space-y-3">
+              {navItems.map((item) => {
+                const active = activeId === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => {
+                      ignoreScrollUntilRef.current = Date.now() + 700;
+                      setActiveId(item.id);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`block rounded-2xl px-4 py-3 text-base font-medium transition ${
+                      active
+                        ? "bg-neutral-950 text-white"
+                        : "text-neutral-700 hover:bg-neutral-100"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+              <a
+                href="#contact"
+                onClick={() => {
+                  ignoreScrollUntilRef.current = Date.now() + 700;
+                  setActiveId("contact");
+                  setMobileMenuOpen(false);
+                }}
+                className="block rounded-2xl bg-neutral-950 px-4 py-3 text-center text-sm font-semibold text-white transition hover:opacity-90"
+              >
+                {uiCopy.nav.letsTalk}
+              </a>
+            </nav>
+          </div>
+        </div>
+      ) : null}
     </header>
   );
 }

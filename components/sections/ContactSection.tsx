@@ -18,9 +18,10 @@ export function ContactSection() {
   return (
     <div
       id="contact"
-      className="scroll-mt-28 border-t border-neutral-200 pt-20 md:scroll-mt-32 md:pt-24"
+      className="scroll-mt-28 border-t border-neutral-200 px-5 pt-20 sm:px-6 md:scroll-mt-32 md:pt-24"
     >
-      <section className="pb-12">
+      <div className="mx-auto max-w-6xl">
+        <section className="pb-12">
         <p className="text-xs font-semibold tracking-[0.25em] text-neutral-500 uppercase">
           {c.eyebrow}
         </p>
@@ -148,6 +149,8 @@ export function ContactSection() {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }
+
